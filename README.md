@@ -1,9 +1,39 @@
 # invoice-to-ledger
 
+[![CI](https://github.com/shilpa-angadi/invoice-to-ledger/actions/workflows/ci.yml/badge.svg)](https://github.com/shilpa-angadi/invoice-to-ledger/actions/workflows/ci.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+
 Parse invoice text into **validated double-entry ledger postings**, and measure it honestly. A
 keyless, regex-based parser extracts the fields; arithmetic is reconciled (do the lines, subtotal, tax
 and total agree?); and the postings are emitted only when they balance. On a layout it does not
 recognise, the parser **abstains** rather than guess — a wrong ledger is worse than no ledger.
+
+## Demo
+
+<img src="assets/demo.svg" alt="invoice-to-ledger demo" width="720">
+
+```console
+$ uv run invled sample --index 0
+Initech LLC
+Invoice #: INV-1000
+Date: 2024-10-28
+Currency: USD
+
+Description                 Qty    Unit Price      Amount
+Gadget B                      3       176.59         529.77
+
+Subtotal: 529.77
+Tax (20%): 105.95
+Total: 635.72
+
+--- parsed ---
+  Expenses           Dr     529.77 Cr       0.00
+  Tax Receivable     Dr     105.95 Cr       0.00
+  Accounts Payable   Dr       0.00 Cr     635.72
+  balanced: True   reconciled: True
+```
+
+A synthetic invoice parsed into a balanced double-entry ledger, with reconciliation checked.
+
 
 ## The data
 
